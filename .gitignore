@@ -1,0 +1,30 @@
+# Unity folders that are rebuilt on every computer
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Editor files that are generated
+/.vs/
+/.vscode/
+/.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+
+# Build output and signing keys
+*.apk
+*.aab
+*.keystore
+*.jks
+crashlytics-build.properties
+
+# System files
+.DS_Store
+Thumbs.db
