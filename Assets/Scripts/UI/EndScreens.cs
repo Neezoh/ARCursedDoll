@@ -11,6 +11,9 @@ public class EndScreens : MonoBehaviour
     // How long to wait for the jump scare before the lose screen appears.
     [SerializeField] private float jumpScareSeconds = 2f;
 
+    // How long to watch the finished ritual before the win screen appears.
+    [SerializeField] private float ritualSeconds = 4f;
+
     // True once the player has won or lost, so the other ending cannot happen too.
     private bool gameOver = false;
 
@@ -30,6 +33,13 @@ public class EndScreens : MonoBehaviour
         }
 
         gameOver = true;
+
+        // Wait, so the player can see the circle before the screen covers it.
+        Invoke(nameof(ShowWinScreen), ritualSeconds);
+    }
+
+    private void ShowWinScreen()
+    {
         winScreen.SetActive(true);
     }
 

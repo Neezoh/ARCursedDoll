@@ -68,19 +68,11 @@ public class ARFloorPlacement : MonoBehaviour
             ? "Floor found. Tap a detected floor to place."
             : "Move your phone slowly to scan the floor.";
 
-        Touchscreen touchscreen = Touchscreen.current;
-        if (touchscreen == null)
+        if (!TryGetTap(out Vector2 touchPosition))
         {
             return;
         }
 
-        var touch = touchscreen.primaryTouch;
-        if (touch.phase.ReadValue() != UnityEngine.InputSystem.TouchPhase.Began)
-        {
-            return;
-        }
-
-        Vector2 touchPosition = touch.position.ReadValue();
         if (IsOverUI(touchPosition) || !TryGetFloorPose(touchPosition, out Pose touchPose))
         {
             return;
@@ -96,6 +88,31 @@ public class ARFloorPlacement : MonoBehaviour
         placedEnvironment.name = environmentTemplate.name + " (Placed)";
         placedEnvironment.SetActive(true);
         placementIndicator.SetActive(false);
+    }
+
+    // True on the frame the player taps the screen, with the tapped position.
+    private bool TryGetTap(out Vector2 position)
+    {
+#if UNITY_EDITOR
+        // A laptop has no touchscreen, so a left click counts as a tap while testing.
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+        {
+            position = mouse.position.ReadValue();
+            return true;
+        }
+#endif
+
+        Touchscreen touchscreen = Touchscreen.current;
+        if (touchscreen != null &&
+            touchscreen.primaryTouch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Began)
+        {
+            position = touchscreen.primaryTouch.position.ReadValue();
+            return true;
+        }
+
+        position = default;
+        return false;
     }
 
     public void ResetPlacement()

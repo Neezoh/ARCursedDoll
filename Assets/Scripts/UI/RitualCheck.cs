@@ -17,6 +17,12 @@ public class RitualCheck : MonoBehaviour
     // Call this when the player places a ritual item near the doll.
     public void PlaceItem(string itemName)
     {
+        // In the AR game the item has to go down around the doll. UITest has no AR, so it just counts.
+        if (FindFirstObjectByType<ARFloorPlacement>() != null && !PutAroundDoll(itemName))
+        {
+            return;
+        }
+
         // Placing the same item twice only counts once.
         if (placedItems.Contains(itemName))
         {
@@ -29,5 +35,27 @@ public class RitualCheck : MonoBehaviour
         {
             onAllItemsPlaced.Invoke();
         }
+    }
+
+    // Draws the item on the floor. Returns true once that item is completely in place.
+    private bool PutAroundDoll(string itemName)
+    {
+        CursedDollController doll = FindFirstObjectByType<CursedDollController>();
+        if (doll == null || !RitualCircle.IsOnFloor(doll))
+        {
+            // The diary paper doubles as a message to the player.
+            GetComponent<DiaryReader>().ShowPage("Not here. She has to be on the floor, with space around her.");
+            return false;
+        }
+
+        RitualCircle circle = doll.GetComponent<RitualCircle>();
+        if (circle == null)
+        {
+            // A newly placed doll has nothing around it yet, so start the count again.
+            circle = doll.gameObject.AddComponent<RitualCircle>();
+            placedItems.Clear();
+        }
+
+        return circle.Place(itemName);
     }
 }
