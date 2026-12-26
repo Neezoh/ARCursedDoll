@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UITest.unity
     guid: 1179da09c7d19de429b252a3dccb1498
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: efd5e66fed3368845b68c0f65abea5e5
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 2babc66392ca33846b16aae00d67efc0, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 399bd0a15f8ff2545a15dd5ac207ff94, type: 2}
