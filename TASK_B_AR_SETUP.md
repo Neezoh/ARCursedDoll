@@ -26,13 +26,16 @@ The Unity editor alone does not verify physical camera or plane detection.
 
 ## Add the game assets later
 
-The environment template in the test scene currently contains only a temporary
-capsule marker. Replace that marker with the team's doll, room, and ritual-item
-assets when available. Put them under the template, arrange their local
-positions and rotations, and use Unity's meter scale. The template is placed as
-one group and oriented toward the camera. Reset destroys the placed group,
-including any gameplay state stored on its children.
+The inactive environment template contains a temporary capsule marker and empty
+slots named Doll, Room, and Ritual Item 1 through 3. When assets are available,
+add each asset under its corresponding slot and disable the temporary marker.
+The doll and room slots start at the placement origin. The three item slots have
+provisional positions scattered within about one meter of the doll. Adjust all
+positions, rotations, and scales for the actual models and room layout, using
+Unity's meter scale. The template is placed as one group and oriented toward
+the camera. Reset destroys the placed group, including any gameplay state stored
+on its children.
 
 The test scene is not yet connected to the team's UI or doll movement systems.
-An Android test build succeeded, but on-device AR behavior and the actual assets
-still need verification on a supported phone.
+An Android test build succeeded, and a teammate reported that the test worked
+on their phone. Placement with the actual assets still needs verification.

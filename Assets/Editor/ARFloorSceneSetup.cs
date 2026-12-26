@@ -77,6 +77,14 @@ public static class ARFloorSceneSetup
             indicator.SetActive(false);
 
             var template = new GameObject("Environment Template (replace with your assets)");
+            foreach (string slotName in new[] { "Doll", "Room", "Ritual Item 1", "Ritual Item 2", "Ritual Item 3" })
+            {
+                new GameObject(slotName).transform.SetParent(template.transform, false);
+            }
+            template.transform.Find("Ritual Item 1").localPosition = new Vector3(-0.75f, 0f, 0.75f);
+            template.transform.Find("Ritual Item 2").localPosition = new Vector3(0.75f, 0f, 0.75f);
+            template.transform.Find("Ritual Item 3").localPosition = new Vector3(0f, 0f, -0.75f);
+
             var placeholder = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             placeholder.name = "Temporary Placement Marker";
             placeholder.transform.SetParent(template.transform, false);
