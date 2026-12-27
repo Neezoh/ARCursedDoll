@@ -1960,6 +1960,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f40d2a9ee8db65b49894556d2148d1f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!1 &1240710842
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1240710845}
+  - component: {fileID: 1240710844}
+  - component: {fileID: 1240710843}
+  m_Layer: 0
+  m_Name: Diary Hunt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1240710843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240710842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1495ea148fd6fc04fbb61bed6678df64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiaryHunt
+  pageDistance: 1.2
+  pageHeight: 0.4
+  pauseDollWhileReading: 1
+  hideTestButtons: 1
+  pageSound: {fileID: 0}
+  wrongSound: {fileID: 0}
+  collectSound: {fileID: 0}
+--- !u!114 &1240710844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240710842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7249712125c31704dbc364ecbd54c3cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RiddlePanel
+  wrongAnswers: 0
+--- !u!4 &1240710845
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240710842}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1345326285
 GameObject:
   m_ObjectHideFlags: 0
@@ -4433,6 +4498,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2839527433361315855, guid: 106282f0a55457f42acb375a0540edcd, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3622021681238304426, guid: 106282f0a55457f42acb375a0540edcd, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4279902136
@@ -4554,3 +4623,4 @@ SceneRoots:
   - {fileID: 1864599290}
   - {fileID: 1346468610}
   - {fileID: 334575954}
+  - {fileID: 1240710845}
