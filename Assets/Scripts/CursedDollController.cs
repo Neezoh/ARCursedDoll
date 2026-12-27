@@ -44,11 +44,7 @@ public class CursedDollController : MonoBehaviour
     {
         if (!isActive || hasCaughtPlayer || playerCamera == null) return;
 
-        if (GetFlatDistanceToPlayer() <= catchDistance)
-        {
-            TriggerCatch();
-            return;
-        }
+        // Catch is checked on a look-away move, not at placement.
 
         if (cooldownTimer > 0f)
         {

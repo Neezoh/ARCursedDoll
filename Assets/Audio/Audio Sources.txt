@@ -1,0 +1,8 @@
+freezer.ogg - congusbongus - CC0
+jumpscare.wav - Orcblood Finegold - CC0
+
+freezer.ogg source: https://opengameart.org/content/abandoned-passages-horror-ambience-loop
+jumpscare.wav source: https://opengameart.org/content/jumpscare-sound
+
+laugh-evil-1.ogg - AntumDeluge - CC0
+Source: https://opengameart.org/content/evil-laugh
